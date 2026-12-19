@@ -54,27 +54,27 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     <div class="hero-copy">
       <p class="eyebrow"><i></i> CONSOLE ENVIRONMENT / RedCard EDITION</p>
       <h1 id="page-title">RedCard <span>GOLDHEN.</span></h1>
-      <p class="lede">Un accesso ordinato al loader per PS4. Controlla il firmware della console, scegli il payload e segui lo stato della cache prima dell’avvio.</p>
+      <p class="lede">An organized way to access the PS4 loader. Check your console's firmware, select the payload, and monitor the cache status before launching..</p>
       <div class="hero-foot"><b>GOLDHEN</b><span class="sep"></span><span>HEN</span><span class="sep"></span><span>OFFLINE CACHE</span></div>
     </div>
 
     <section class="console-card" aria-labelledby="console-title">
       <div class="card-head">
-        <div><p class="card-kicker">CONFIGURAZIONE CONSOLE</p><h2 id="console-title">Host PS4</h2></div>
+        <div><p class="card-kicker">CONSOLE CONFIGURATION</p><h2 id="console-title">Host PS4</h2></div>
         <span class="card-step"><b>01</b> / 02</span>
       </div>
       <div class="status-grid" aria-live="polite">
-        <div class="status-cell"><span class="lbl">Firmware rilevato</span><span class="val" id="v-fw">Rilevamento…</span></div>
-        <div class="status-cell"><span class="lbl">Compatibilità host</span><span class="val" id="v-sup">—</span></div>
-        <div class="status-cell"><span class="lbl">Stato loader</span><span class="val" id="v-st">Controllo firmware…</span></div>
+        <div class="status-cell"><span class="lbl">Firmware detected</span><span class="val" id="v-fw">Detection…</span></div>
+        <div class="status-cell"><span class="lbl">Host compatibility</span><span class="val" id="v-sup">—</span></div>
+        <div class="status-cell"><span class="lbl">Loader status</span><span class="val" id="v-st">Firmware check…</span></div>
         <div class="status-cell"><span class="lbl">Cache offline</span><span class="val" id="v-cache">—</span></div>
       </div>
 
       <div class="firmware-row">
         <div class="firmware-select-wrap">
-          <label class="field-label" for="fw-select">SELEZIONA FIRMWARE</label>
+          <label class="field-label" for="fw-select">SELECT FIRMWARE</label>
           <select id="fw-select" name="firmware" aria-describedby="selection-note">
-            <option value="" selected disabled>Seleziona firmware</option>
+            <option value="" selected disabled>SELECT FIRMWARE</option>
             <option value="10.01">10.01</option><option value="11.00">11.00</option>
             <option value="11.50">11.50</option><option value="11.52">11.52</option>
             <option value="12.00">12.00</option><option value="12.02">12.02</option>
@@ -85,12 +85,12 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
             <option value="14.02">14.02</option><option value="14.04">14.04</option>
           </select>
         </div>
-        <div class="selected-value"><span class="field-label">SCELTO</span><span class="val" id="v-selected">—</span></div>
+        <div class="selected-value"><span class="field-label">CHOICE</span><span class="val" id="v-selected">—</span></div>
       </div>
-      <p id="selection-note" class="selection-note dim" aria-live="polite">Il loader verifica la versione installata sulla console.</p>
+      <p id="selection-note" class="selection-note dim" aria-live="polite">The loader checks the version installed on the console.</p>
 
       <div id="picker" aria-live="polite">
-        <div class="ptitle" id="picker-title">Pronto</div>
+        <div class="ptitle" id="picker-title">Ready</div>
         <div class="btns" id="btn-container"></div>
       </div>
       <div id="note" aria-live="polite"></div>
@@ -98,9 +98,9 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
   </section>
 
   <section class="info-strip" aria-label="Funzioni host">
-    <article class="info-item"><span class="info-num">01</span><span class="info-icon" aria-hidden="true">◈</span><div><h3>Rilevamento firmware</h3><p>La versione effettiva viene letta dal browser PS4.</p></div></article>
-    <article class="info-item"><span class="info-num">02</span><span class="info-icon" aria-hidden="true">◎</span><div><h3>GoldHEN o HEN</h3><p>Scegli il payload disponibile per il flusso rilevato.</p></div></article>
-    <article class="info-item"><span class="info-num">03</span><span class="info-icon" aria-hidden="true">▱</span><div><h3>Cache offline</h3><p>Stato e aggiornamenti della cache sono mostrati qui.</p></div></article>
+    <article class="info-item"><span class="info-num">01</span><span class="info-icon" aria-hidden="true">◈</span><div><h3>Detection firmware</h3><p>The actual version is read by the PS4 browser.</p></div></article>
+    <article class="info-item"><span class="info-num">02</span><span class="info-icon" aria-hidden="true">◎</span><div><h3>GoldHEN o HEN</h3><p>Select the available payload for the detected flow.</p></div></article>
+    <article class="info-item"><span class="info-num">03</span><span class="info-icon" aria-hidden="true">▱</span><div><h3>Cache offline</h3><p>Cache status and updates are shown here.</p></div></article>
   </section>
 
       </a>
@@ -109,7 +109,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
 
   <aside class="notice">
     <span class="notice-icon" aria-hidden="true">i</span>
-    <p>La scelta firmware è un controllo visivo: non sostituisce il rilevamento della console né modifica gli offset. Usa il loader solo sulla tua PS4.</p>
+    <p>Selecting the firmware is a visual check; it does not replace the console's detection process, nor does it modify any offsets. Use the loader only on your own PS4.</p>
   </aside>
 </main>
 <footer class="footer"><span>© <span id="year"></span> RedCard Playstation Store</span><span class="foot-mid">PS4 BROWSER HOST · COMMUNITY</span><span>FIRMWARE 10.01 — 14.04</span></footer><script>
@@ -172,10 +172,10 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
         var mismatch = !!(key && supported && selected !== key);
         var hint = $("selection-note");
         if (mismatch) {
-            hint.textContent = "La scelta non coincide con il firmware rilevato sulla console.";
+            hint.textContent = "La scelta non coincide con il Firmware detected sulla console.";
             hint.className = "selection-note warn";
         } else if (key && selected === key) {
-            hint.textContent = "La selezione coincide con il firmware rilevato.";
+            hint.textContent = "La selezione coincide con il Firmware detected.";
             hint.className = "selection-note ok";
         } else {
             hint.textContent = "Il loader verifica nuovamente la versione installata prima dell’avvio.";
@@ -184,7 +184,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
         var buttons = $("btn-container").querySelectorAll("button");
         for (var i = 0; i < buttons.length; i++) buttons[i].disabled = mismatch;
         if (mismatch) setState("Firmware selezionato diverso", "warn");
-        else if (supported && $("picker").style.display === "block") setState("Pronto", "ok");
+        else if (supported && $("picker").style.display === "block") setState("Ready", "ok");
         try { localStorage.setItem("RedCard-goldhen-firmware", selected); } catch (e) {}
     }
     fwSelect.addEventListener("change", updateFirmwareChoice, false);
@@ -271,7 +271,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     }
 
     function promptReload() {
-        setState("Aggiornamento pronto", "warn");
+        setState("Aggiornamento Ready", "warn");
         var picker = $("picker");
         var container = $("btn-container");
         var ptitle = $("picker-title");
