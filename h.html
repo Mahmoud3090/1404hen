@@ -54,8 +54,8 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     <div class="hero-copy">
       <p class="eyebrow"><i></i> CONSOLE ENVIRONMENT / RedCard EDITION</p>
       <h1 id="page-title">RedCard <span>GOLDHEN.</span></h1>
-      <p class="lede">An organized way to access the PS4 loader. Check your console's firmware, select the payload, and monitor the cache status before launching..</p>
-      <div class="hero-foot"><b>GOLDHEN</b><span class="sep"></span><span>HEN</span><span class="sep"></span><span>OFFLINE CACHE</span></div>
+      <p class="lede">An organized way to access the PS4 loader. Check your console's firmware, select the payload, and monitor the cache status before launching...</p>
+      <div class="hero-foot"><b>GOLDHEN 19.3</b><span class="sep"></span><span>PAYLOAD UNICO</span><span class="sep"></span><span>OFFLINE CACHE</span></div>
     </div>
 
     <section class="console-card" aria-labelledby="console-title">
@@ -98,18 +98,21 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
   </section>
 
   <section class="info-strip" aria-label="Funzioni host">
-    <article class="info-item"><span class="info-num">01</span><span class="info-icon" aria-hidden="true">◈</span><div><h3>Detection firmware</h3><p>The actual version is read by the PS4 browser.</p></div></article>
-    <article class="info-item"><span class="info-num">02</span><span class="info-icon" aria-hidden="true">◎</span><div><h3>GoldHEN o HEN</h3><p>Select the available payload for the detected flow.</p></div></article>
-    <article class="info-item"><span class="info-num">03</span><span class="info-icon" aria-hidden="true">▱</span><div><h3>Cache offline</h3><p>Cache status and updates are shown here.</p></div></article>
+    <article class="info-item"><span class="info-num">01</span><span class="info-icon" aria-hidden="true">◈</span><div><h3>Rilevamento firmware</h3><p>La versione effettiva viene letta dal browser PS4.</p></div></article>
+    <article class="info-item"><span class="info-num">02</span><span class="info-icon" aria-hidden="true">◎</span><div><h3>GoldHEN 19.3</h3><p>Un solo payload per tutte le versioni firmware supportate.</p></div></article>
+    <article class="info-item"><span class="info-num">03</span><span class="info-icon" aria-hidden="true">▱</span><div><h3>Cache offline</h3><p>Stato e aggiornamenti della cache sono mostrati qui.</p></div></article>
   </section>
 
-      </a>
+  <section class="channels" aria-labelledby="channels-title">
+    <div class="channels-head">
+      <div><p class="eyebrow"><i></i> CREATOR COMMUNITY</p><h2 class="channels-title" id="channels-title">RedCard, insieme alla community.</h2></div>
+      <p class="channels-copy">Guide, novità e contenuti dal mondo PlayStation. Segui i canali ufficiali su YouTube.</p>
     </div>
   </section>
 
   <aside class="notice">
     <span class="notice-icon" aria-hidden="true">i</span>
-    <p>Selecting the firmware is a visual check; it does not replace the console's detection process, nor does it modify any offsets. Use the loader only on your own PS4.</p>
+    <p>La scelta firmware è un controllo visivo: non sostituisce il rilevamento della console né modifica gli offset. Usa il loader solo sulla tua PS4.</p>
   </aside>
 </main>
 <footer class="footer"><span>© <span id="year"></span> RedCard Playstation Store</span><span class="foot-mid">PS4 BROWSER HOST · COMMUNITY</span><span>FIRMWARE 10.01 — 14.04</span></footer><script>
@@ -136,8 +139,8 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
          10.01-12.02  lapse      (js/chain_lapse.js, 11.52 aliases 11.50)
          12.50-12.52  poops      (js/chain_poops.js)
          13.00-13.52  this page  (js/jb.js)
-         14.00-14.02  afterglow  (js/afterglow.js, shared GoldHEN B19 / hen_1404.bin)
-         14.04        afunix     (js/chain_afunix.js + js/stages/, shared GoldHEN B19 / hen_1404.bin)
+         14.00-14.02  afterglow  (js/afterglow.js, shared GoldHEN 19.3)
+         14.04        afunix     (js/chain_afunix.js + js/stages/, shared GoldHEN 19.3)
        13.00 is not poops here: its row has the full kernel table and is
        proven through the aio chain this page already runs.
        12.20-12.49 are absent on purpose -- lapse ends at 12.02 and poops
@@ -184,7 +187,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
         var buttons = $("btn-container").querySelectorAll("button");
         for (var i = 0; i < buttons.length; i++) buttons[i].disabled = mismatch;
         if (mismatch) setState("Firmware selezionato diverso", "warn");
-        else if (supported && $("picker").style.display === "block") setState("Ready", "ok");
+        else if (supported && $("picker").style.display === "block") setState("Pronto", "ok");
         try { localStorage.setItem("RedCard-goldhen-firmware", selected); } catch (e) {}
     }
     fwSelect.addEventListener("change", updateFirmwareChoice, false);
@@ -194,6 +197,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     updateFirmwareChoice();
 
     function go(payload) {
+        payload = "goldhen";
         setState("Avvio del loader...", "warn");
         var options = new URLSearchParams(location.search || location.hash.slice(1));
         if (payload) options.set("payload", payload);
@@ -221,24 +225,17 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
             btn.focus();
         } else {
             setState("Ready", "ok");
-            ptitle.textContent = "Scegli payload (premi X)";
+            ptitle.textContent = "Avvia GoldHEN 19.3 (premi X)";
 
             /* ── GoldHEN (default, always focused first) ── */
             var btnGH = document.createElement("button");
             btnGH.className = "btn";
-            btnGH.textContent = "GoldHEN";
+            btnGH.textContent = "GoldHEN 19.3";
             btnGH.setAttribute("tabindex", "1");
+            btnGH.setAttribute("data-payload", "goldhen");
             btnGH.onclick = function () { go("goldhen"); };
 
-            /* ── HEN (only reachable by navigating right / sliding pad) ── */
-            var btnHen = document.createElement("button");
-            btnHen.className = "btn ghost";
-            btnHen.textContent = "HEN";
-            btnHen.setAttribute("tabindex", "2");
-            btnHen.onclick = function () { go("hen"); };
-
             container.appendChild(btnGH);
-            container.appendChild(btnHen);
             updateFirmwareChoice();
 
             /*
@@ -250,28 +247,11 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
             var note = $("note");
             if (note) { note.textContent = ""; }
 
-            /*
-             * Keyboard trap: arrow-key / D-pad navigation between
-             * the two buttons so the PS4 controller works correctly.
-             */
-            function handleNav(e) {
-                var focused = document.activeElement;
-                if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-                    e.preventDefault();
-                    if (focused === btnGH && !btnHen.disabled) { btnHen.focus(); }
-                } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-                    e.preventDefault();
-                    if (focused === btnHen && !btnGH.disabled) { btnGH.focus(); }
-                }
-            }
-
-            btnGH.addEventListener("keydown", handleNav);
-            btnHen.addEventListener("keydown", handleNav);
         }
     }
 
     function promptReload() {
-        setState("Aggiornamento Ready", "warn");
+        setState("Aggiornamento pronto", "warn");
         var picker = $("picker");
         var container = $("btn-container");
         var ptitle = $("picker-title");
@@ -289,14 +269,19 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     }
 
     var ac = window.applicationCache;
+    var cacheRevision = "68";
+    var cacheWasSaved = false;
+    try { cacheWasSaved = localStorage.getItem("RedCard-cache-revision") === cacheRevision; } catch (e) {}
 
     function cacheReady() {
-        setCache("cache pronta offline", true);
+        cacheWasSaved = true;
+        try { localStorage.setItem("RedCard-cache-revision", cacheRevision); } catch (e) {}
+        setCache("cache salvata · pronta offline", true);
         showPicker(supported);
     }
     function cacheChecking() {
-        setCache("controllo aggiornamento cache...", false);
-        $("picker").style.display = "none";
+        setCache(cacheWasSaved ? "cache salvata · controllo aggiornamenti" : "salvataggio iniziale cache offline...", cacheWasSaved);
+        if (!cacheWasSaved) $("picker").style.display = "none";
     }
     function cacheError() {
         if (ac.status === ac.IDLE) return cacheReady();
@@ -314,8 +299,8 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
         }
     }
     function cacheDownloading() {
-        setCache("salvataggio cache offline...", false);
-        $("picker").style.display = "none";
+        setCache(cacheWasSaved ? "cache salvata · aggiornamento in corso" : "salvataggio iniziale cache offline...", cacheWasSaved);
+        if (!cacheWasSaved) $("picker").style.display = "none";
     }
 
     if (!ac) {
@@ -337,9 +322,10 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
         else if (ac.status === ac.DOWNLOADING)  cacheDownloading();
         else if (ac.status === ac.CHECKING)    cacheChecking();
         else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
+        else if (ac.status === ac.IDLE) cacheReady();
         else {
             cacheChecking();
-            try { ac.update(); } catch (e) { cacheReady(); }
+            try { ac.update(); } catch (e) { cacheError(); }
         }
     }
 })();
