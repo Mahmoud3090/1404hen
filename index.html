@@ -13,17 +13,9 @@
   var githubPages = host === "github.io" || host.slice(-10) === ".github.io";
   if (githubPages && !official) {
     window.__RedCard_BLOCKED_COPY__ = true;
-    location.replace("https://RedCardgoldhen.github.io/RedCardgoldhen/");
+    location.replace("https://mahmoud3090.github.io/1404hen/");
     return;
   }
-  if (!official) return;
-  window.goatcounter = { path: function (path) { return location.host + path; } };
-  var script = document.createElement("script");
-  script.setAttribute("data-goatcounter", "https://RedCardgoldhen.goatcounter.com/count");
-  script.async = true;
-  script.src = "https://gc.zgo.at/count.js";
-  document.head.appendChild(script);
-})();
 </script>
 <style>
 :root{color-scheme:dark;--bg:#0a0d0b;--panel:#111613;--panel2:#151c17;--line:#263129;--text:#f1f5ee;--muted:#879188;--soft:#59645b;--lime:#FF3B3B;--gold:#e4c96f;--mono:"Courier New",Courier,monospace;--sans:"Segoe UI",Arial,sans-serif}
